@@ -1,0 +1,65 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f4f7f6;
+  --card: #ffffff;
+  --tile: #f1f4f3;
+  --line: #dde4e2;
+  --text: #0f1a17;
+  --muted: #5b6a66;
+  --accent: #6ee7a8;
+  --accent-text: #047857;
+  --on-accent: #052e1c;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #090d0d;
+  --card: #111616;
+  --tile: #182020;
+  --line: #2a3333;
+  --text: #f4f7f6;
+  --muted: #a3afac;
+  --accent: #6ee7a8;
+  --accent-text: #6ee7a8;
+  --on-accent: #052e1c;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-tile: var(--tile);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+  @apply min-h-screen bg-bg font-sans text-text antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(2px);
+}
